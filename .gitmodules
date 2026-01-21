@@ -1,0 +1,4 @@
+[submodule "asset/tabler-icons"]
+	path = asset/tabler-icons
+	url = https://github.com/tabler/tabler-icons
+	shallow = true

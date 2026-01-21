@@ -10,26 +10,37 @@ Minimalist text editor inspired by NeoVim with an emphasis on modular GUI and fu
   - [ ] Standard color schemes (24 colors)
   - [ ] Basic CLI interface
   - [ ] Custom fonts
+  - [ ] Yazi-like file browser
 - [ ] UX
-  - [ ] Nickel as configuration language
+  - [ ] Nickel as configuration and extension language
   - [ ] Basic Vim-like movement
   - [ ] Basic Vim-like commands
+    - [ ] [Ki](https://ki-editor.github.io/ki-editor/docs/introduction)
+    - [ ] [Helix](https://docs.helix-editor.com/keymap.html)
 
 ## 0.1.5 Milestone
 
 - [ ] Refined and more flexible UI
   - [ ] Image rendering in editor
+  - [ ] Render ligatures and font options
+  - [ ] Git status support
   - [ ] WYSIWYG mode
-- [ ] Hot configuration reload
+  - [ ] Syntax highlight via Treesitter and Nickel defined syntax
+  - [ ] Startup/Performance profile via flamegraph
+  - [ ] Spell checking
+  - [ ] Live project text search
+  - [ ] SSH
 - [ ] Plugin system and plugin templates
-  - [ ] Normal/visual mode calculator
+  - [ ] Hot configuration reload
+  - [ ] Configuration documentation template
+  - [ ] Read config from CLI for debugging
+  - [ ] Compiled with Rust or dynamic with Nickel to WASM wrapper?
+- [ ] Example plugins
+  - [ ] Highlight todos
+  - [ ] Normal mode calculator
   - [ ] Snippets using Nickel's string interpolation
 - [ ] LSP support
   - [ ] Errors, warnings, lint
   - [ ] [Embedded code support](https://github.com/jmbuhr/otter.nvim)
-- [ ] Configuration documentation template
-- [ ] Read config from CLI for debugging
-- [ ] Syntax highlight via Treesitter
-- [ ] Startup/Performance profile via flamegraph
-- [ ] Render ligatures and font options
-- [ ] Spell checking
+- [ ] Built-in `direnv` support
+- [ ] Code wrapping

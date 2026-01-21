@@ -14,7 +14,6 @@
       rust = pkgs.rust-bin.stable.latest.default;
 
       comet = {
-        lib,
         fetchgit,
         rustPlatform,
       }:
@@ -32,6 +31,24 @@
           ];
 
           nativeBuildInputs = with pkgs; [pkg-config];
+        };
+
+      fantasticon = {
+        fetchFromGitHub,
+        buildNpmPackage,
+      }:
+        buildNpmPackage rec {
+          pname = "fantasticon";
+          version = "3.0.0";
+
+          src = fetchFromGitHub {
+            owner = "tancredi";
+            repo = pname;
+            rev = "v${version}";
+            hash = "sha256-PKkeRow+Shdd/7EBhbABthjwKzt183darOD8gv6Mczs=";
+          };
+
+          npmDepsHash = "sha256-uW6JSWJrwWPGbh66fGmXyqI2MObpzB4uGQopmhi+ZrI=";
         };
 
       # TODO: rewrite
@@ -64,9 +81,13 @@
             rust
             nickel
             watchexec
+
+            pest-ide-tools
+
             nixgl.nixGLMesa
 
             (callPackage comet {})
+            (callPackage fantasticon {})
           ];
 
           buildInputs =
@@ -89,6 +110,7 @@
             ]);
 
           env = {
+            # ICED_BACKEND="wgpu";
             RUST_SRC_PATH = "${rust}/lib/rustlib/src/rust/library";
             LIBCLANG_PATH = "${libclang.lib}/lib";
             LD_LIBRARY_PATH =
